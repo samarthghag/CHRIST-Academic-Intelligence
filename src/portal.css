@@ -1,0 +1,36 @@
+.portal { min-height: 100vh; background: #f7f5ed; color: #162e34; font-family: "Segoe UI", sans-serif; }
+.mast, .entry, .access-help { padding-inline: max(6vw, calc((100vw - 1240px) / 2)); }
+.mast { min-height: 76px; border-bottom: 1px solid #c9cec2; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wordmark { font: bold 1.55rem Georgia, serif; letter-spacing: .04em; }
+.wordmark span { display: inline-block; border-left: 1px solid #a6b2a7; padding-left: 16px; margin-left: 10px; font: 500 .9rem "Segoe UI", sans-serif; letter-spacing: 0; }
+.mast nav { display: flex; gap: 24px; align-items: center; font-weight: 600; font-size: .92rem; }
+.mast nav a { padding-block: 12px; }
+.mast a:hover, .access-help summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.entry { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: center; padding-block: clamp(48px, 8vw, 120px); }
+.entry h1 { font: normal clamp(3.8rem, 7.3vw, 7rem)/.95 Georgia, serif; letter-spacing: -.045em; margin: 0; }
+.entry h1 em { color: #326252; font-weight: normal; }
+.entry > div > p { max-width: 37ch; font-size: 1.14rem; line-height: 1.65; margin: 28px 0; }
+.entry-action { display: inline-flex; gap: 28px; padding: 16px 22px; align-items:center; color: #fff; background: #153e35; font-weight: 600; }
+.entry-action:hover { background: #225344; }
+.role-guide { background: #193e36; color: #f9f5e7; padding: clamp(24px, 3.4vw, 52px); border-top: 5px solid #af904f; box-shadow: 8px 8px 0 #dee1d3; }
+.role-guide h2, .access-help h2 { font: normal clamp(1.9rem, 3vw, 3rem)/1.12 Georgia, serif; margin: 0 0 20px; }
+.role-guide fieldset { margin: 0; padding: 0; border: none; min-width: 0; }
+.role-guide legend { color: #d5ddcb; font-size: .85rem; margin-bottom: 8px; }
+.role-options { display: flex; flex-wrap: wrap; gap: 5px; }
+.role-options label { cursor: pointer; position: relative; }
+.role-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.role-options span { display: inline-block; padding: 9px 10px; font-size: .85rem; border: 1px solid #799087; }
+.role-options input:checked + span { background: #f1e9ca; color: #173629; border-color: #f1e9ca; }
+.role-options input:focus-visible + span { outline: 3px solid #f5c853; outline-offset: 2px; }
+.role-guide ul { list-style: none; padding: 0; margin: 24px 0 0; }
+.role-guide li { border-top: 1px solid #627d71; padding: 13px 0; }
+.role-guide li:last-child { padding-bottom: 0; }
+.role-guide h3 { font: normal 1.3rem Georgia, serif; margin: 0 0 4px; }
+.role-guide li p, .access-help p { line-height: 1.55; margin: 0; }
+.role-guide li p { color: #d8e2d9; font-size: .91rem; }
+.access-help { padding-block: 44px 64px; background: #e9ecdf; display:grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
+.access-help details { border-bottom: 1px solid #afbbac; }
+.access-help summary { cursor:pointer; padding-block: 15px; font-weight: 600; }
+.access-help details p { padding-bottom: 16px; max-width: 62ch; }
+@media(max-width:800px) { .entry, .access-help { grid-template-columns: 1fr; } .entry { gap: 36px; } .access-help h2 { margin-bottom: 0; } }
+@media(max-width:580px) { .mast { padding-block: 12px; } .wordmark span { display:block; border:0; padding:0; margin:2px 0; font-size:.76rem; } .mast nav { gap:12px; font-size:.83rem; } .entry h1 { font-size:clamp(3rem,13vw,4.5rem); } }
