@@ -1,36 +1,58 @@
-.portal { min-height: 100vh; background: #f7f5ed; color: #162e34; font-family: "Segoe UI", sans-serif; }
-.mast, .entry, .access-help { padding-inline: max(6vw, calc((100vw - 1240px) / 2)); }
-.mast { min-height: 76px; border-bottom: 1px solid #c9cec2; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.wordmark { font: bold 1.55rem Georgia, serif; letter-spacing: .04em; }
-.wordmark span { display: inline-block; border-left: 1px solid #a6b2a7; padding-left: 16px; margin-left: 10px; font: 500 .9rem "Segoe UI", sans-serif; letter-spacing: 0; }
-.mast nav { display: flex; gap: 24px; align-items: center; font-weight: 600; font-size: .92rem; }
-.mast nav a { padding-block: 12px; }
-.mast a:hover, .access-help summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-.entry { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: center; padding-block: clamp(48px, 8vw, 120px); }
-.entry h1 { font: normal clamp(3.8rem, 7.3vw, 7rem)/.95 Georgia, serif; letter-spacing: -.045em; margin: 0; }
-.entry h1 em { color: #326252; font-weight: normal; }
-.entry > div > p { max-width: 37ch; font-size: 1.14rem; line-height: 1.65; margin: 28px 0; }
-.entry-action { display: inline-flex; gap: 28px; padding: 16px 22px; align-items:center; color: #fff; background: #153e35; font-weight: 600; }
-.entry-action:hover { background: #225344; }
-.role-guide { background: #193e36; color: #f9f5e7; padding: clamp(24px, 3.4vw, 52px); border-top: 5px solid #af904f; box-shadow: 8px 8px 0 #dee1d3; }
-.role-guide h2, .access-help h2 { font: normal clamp(1.9rem, 3vw, 3rem)/1.12 Georgia, serif; margin: 0 0 20px; }
-.role-guide fieldset { margin: 0; padding: 0; border: none; min-width: 0; }
-.role-guide legend { color: #d5ddcb; font-size: .85rem; margin-bottom: 8px; }
-.role-options { display: flex; flex-wrap: wrap; gap: 5px; }
-.role-options label { cursor: pointer; position: relative; }
-.role-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.role-options span { display: inline-block; padding: 9px 10px; font-size: .85rem; border: 1px solid #799087; }
-.role-options input:checked + span { background: #f1e9ca; color: #173629; border-color: #f1e9ca; }
-.role-options input:focus-visible + span { outline: 3px solid #f5c853; outline-offset: 2px; }
-.role-guide ul { list-style: none; padding: 0; margin: 24px 0 0; }
-.role-guide li { border-top: 1px solid #627d71; padding: 13px 0; }
-.role-guide li:last-child { padding-bottom: 0; }
-.role-guide h3 { font: normal 1.3rem Georgia, serif; margin: 0 0 4px; }
-.role-guide li p, .access-help p { line-height: 1.55; margin: 0; }
-.role-guide li p { color: #d8e2d9; font-size: .91rem; }
-.access-help { padding-block: 44px 64px; background: #e9ecdf; display:grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
-.access-help details { border-bottom: 1px solid #afbbac; }
-.access-help summary { cursor:pointer; padding-block: 15px; font-weight: 600; }
-.access-help details p { padding-bottom: 16px; max-width: 62ch; }
-@media(max-width:800px) { .entry, .access-help { grid-template-columns: 1fr; } .entry { gap: 36px; } .access-help h2 { margin-bottom: 0; } }
-@media(max-width:580px) { .mast { padding-block: 12px; } .wordmark span { display:block; border:0; padding:0; margin:2px 0; font-size:.76rem; } .mast nav { gap:12px; font-size:.83rem; } .entry h1 { font-size:clamp(3rem,13vw,4.5rem); } }
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+.portal { --ink: #0b1f3a; --amber: #d98600; --display: "Cormorant Garamond", Georgia, serif; color: var(--ink); background: #fbfaf6; }
+.portal :is(.mast,.entry,.role-guide,.access-help,.portal-footer) { padding-inline: max(6vw, calc((100vw - 1240px) / 2)); }
+.mast,.mast nav,.guide-heading,.portal-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.mast { min-height: 74px; background: white; border-top: 4px solid var(--amber); }
+.wordmark { font: 700 2rem/1 var(--display); }
+.wordmark span { display: inline-block; vertical-align: middle; padding-left: 15px; margin-left: 9px; border-left: 1px solid #c5cbd3; font: 600 .86rem "Segoe UI",sans-serif; }
+.mast nav { font-size: .9rem; font-weight: 600; }
+.mast a:hover,.access-help summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.entry { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding-block: clamp(42px,5vw,82px); background: var(--ink); color: white; }
+.entry-copy { z-index: 1; }
+.entry-kicker { margin: 0 0 14px; display: flex; align-items:center; gap:12px; text-transform: uppercase; letter-spacing: .19em; font-size:.73rem; font-weight:700; color:#edbd78; }
+.entry-kicker::before { content:""; width:34px; border-top:2px solid; }
+.entry h1 { font: 500 clamp(4.3rem,7.7vw,7.3rem)/.83 var(--display); margin: 0; letter-spacing: -.047em; }
+.entry-copy > p:not(.entry-kicker) { max-width: 42ch; margin: 24px 0; font-size: 1.04rem; line-height: 1.6; color: #dbe5f1; }
+.entry-action { display: inline-flex; align-items:center; gap:34px; padding:14px 19px; background:#efbd74; color:var(--ink); font-weight:700; }
+.entry-action:hover { background:#ffd69a; }
+.folio-art { display:grid; place-items:center; align-self:stretch; background-image:radial-gradient(#889ab45c .8px,transparent 1px); background-size:17px 17px; }
+.folio { width:min(22vw,300px); aspect-ratio:1.23; position:relative; transform:rotate(-14deg) skewY(-7deg); }
+.folio i { position:absolute; inset:0; border:1px solid #7595b4; border-radius:2px 15% 2px 2px; background:#102c4c; box-shadow:-4px 5px 0 #091a30; }
+.folio i:nth-child(2) { transform:translate(4%,-5%); }
+.folio i:nth-child(3) { transform:translate(8%,-10%); }
+.folio i:nth-child(4) { transform:translate(12%,-15%); }
+.folio i:last-child { transform:translate(16%,-20%); border-color:#ddae68; background:repeating-radial-gradient(ellipse at 95% 112%,transparent 0 15px,#ddae688a 16px,transparent 17px 23px),linear-gradient(115deg,#143a63,#0b203a); }
+.role-guide,.access-help { padding-block:clamp(32px,4vw,64px); }
+.portal h2 { font:600 clamp(2.3rem,3.5vw,3.6rem)/1 var(--display); letter-spacing:-.035em; margin:0; }
+.role-guide fieldset { border:0; padding:0; margin:0; min-width:0; }
+.role-guide legend { font-size:.75rem; color:#48586a; margin-bottom:5px; }
+.role-options { display:flex; flex-wrap:wrap; gap:3px; }
+.role-options label { position:relative; cursor:pointer; }
+.role-options input { position:absolute; width:1px; height:1px; opacity:0; }
+.role-options span { display:block; border:1px solid #c2cbd4; padding:8px 12px; font-size:.86rem; }
+.role-options input:checked + span { background:var(--ink); color:white; border-color:var(--ink); }
+.role-options input:focus-visible + span { outline:3px solid #b46d00; outline-offset:2px; }
+.role-guide ul { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; gap:28px; padding:0; margin:28px 0 0; }
+.role-guide li { border-top:2px solid #bb8336; padding:16px 0 0; }
+.role-guide h3 { font:600 1.7rem/1.2 var(--display); margin:0 0 6px; }
+.role-guide li p,.access-help p { line-height:1.6; color:#48586a; margin:0; max-width:48ch; }
+.access-help { display:grid; grid-template-columns:1fr 1.5fr; gap:24px; background:#edf2f7; }
+.access-help details { border-bottom:1px solid #bcc9d5; }
+.access-help summary { padding:14px 0; cursor:pointer; font-weight:600; }
+.access-help p { margin-bottom:14px; }
+.portal-footer { background:var(--ink); color:#e0e8ef; padding-block:22px; font-size:.83rem; }
+.portal-footer strong { color:#efbd74; }
+@media(max-width:720px) {
+  .guide-heading,.portal-footer { align-items:flex-start; flex-direction:column; gap:12px; }
+  .role-guide ul,.access-help { grid-template-columns:1fr; }
+  .mast nav { gap:10px; font-size:.8rem; }
+  .wordmark span { display:block; border:0; padding:0; margin:2px 0; font-size:.72rem; }
+  .entry { grid-template-columns:1fr; }
+  .folio-art { position:absolute; right:-7%; top:2%; width:36%; height:58%; opacity:.45; z-index:-1; }
+  .folio { width:70%; }
+}

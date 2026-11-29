@@ -84,3 +84,21 @@
   .workspace-body .offerings { padding: 16px; }
   .login-content > * { max-width: 100%; }
 }
+
+.workspace,.login-page {
+  --navy:#0b1f3a; --indigo:#0c4d8b; --gold:#ddae68; --muted:#4d6074; --border:#cfd9e2;
+}
+.workspace { background:#f1f4f8; color:#102940; }
+.workspace-brand { font:650 1.65rem/1 "Cormorant Garamond",Georgia,serif; }
+.workspace-header { height:58px; letter-spacing:.04em; font-size:.78rem; }
+.workspace-body h1 { font:600 clamp(2.5rem,4vw,4rem)/1 "Cormorant Garamond",Georgia,serif; }
+.workspace-body .scope-label { text-transform:uppercase; letter-spacing:.12em; font-size:.7rem; }
+.workspace-body .offerings { border-top:2px solid #426787; }
+.workspace-body th { background:#edf2f7; color:#344b60; }
+.workspace-body tr:hover td { background:#f3f7fa; }
+.workspace-body button.primary:hover:not(:disabled) { background:#174e7c; }
+.workspace[data-role="faculty"] .workspace-summary strong { color:#0c4d8b; font:600 2.25rem/1 "Cormorant Garamond",Georgia,serif; font-variant-numeric:lining-nums tabular-nums; }
+.faculty-tools { display:flex; flex-wrap:wrap; gap:1px; border:1px solid #c4d1de; background:#c4d1de; }
+.faculty-tools a { display:flex; align-items:center; justify-content:space-between; flex:1 1 165px; gap:10px; padding:14px 16px; background:white; color:#123d65; font-size:.88rem; font-weight:600; }
+.faculty-tools a:hover { background:#e6f0f8; }
+.faculty-tools a:focus-visible { outline-offset:-3px; }

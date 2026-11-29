@@ -110,12 +110,17 @@ function SessionWorkspace({ profile, api }: { profile: Profile; api: Api }) {
   const dashboard = useResource<Dashboard>(api, "/dashboard", revision);
   const refresh = () => setRevision(value => value + 1);
   const offerings = dashboard.data?.offerings ?? [];
-  return <div className="workspace"><a className="skip" href="#workspace-content">Skip to workspace content</a><aside className="workspace-sidebar"><Link to="/" className="workspace-brand">CHRIST <small>ACADEMIC INTELLIGENCE</small></Link>
+  return <div className="workspace" data-role={profile.role}><a className="skip" href="#workspace-content">Skip to workspace content</a><aside className="workspace-sidebar"><Link to="/" className="workspace-brand">CHRIST <small>ACADEMIC INTELLIGENCE</small></Link>
     <button className="workspace-menu" aria-expanded={navigationOpen} aria-controls="workspace-navigation" onClick={() => setNavigationOpen(!navigationOpen)}>{navigationOpen ? "Close navigation" : "Workspace menu"}</button>
     <nav id="workspace-navigation" aria-label="Workspace" className={navigationOpen ? "workspace-navigation expanded" : "workspace-navigation"}>{tabs.map(tab => <Link key={tab.id} aria-current={selected.id === tab.id ? "page" : undefined}
       onClick={() => setNavigationOpen(false)} to={`/workspace?section=${tab.id}`}>{tab.name}</Link>)}</nav>
   </aside><div className="workspace-main"><header className="workspace-header"><span>{profile.role === "hod" ? "HOD" : profile.role} · {profile.email}</span><UserButton /></header>
     <main className="workspace-body" id="workspace-content" tabIndex={-1}><p className="scope-label">{roleName[profile.role]} workspace</p><h1>{selected.name}</h1>
+      {profile.role === "faculty" && selected.id === "overview" && <nav className="faculty-tools" aria-label="Faculty tools">
+        <Link to="/workspace?section=marks">Import marks <span aria-hidden="true">↗</span></Link>
+        <Link to="/workspace?section=analytics">Explore assessments <span aria-hidden="true">↗</span></Link>
+        <Link to="/workspace?section=studio">Open AI workspace <span aria-hidden="true">↗</span></Link>
+      </nav>}
       <Feedback error={dashboard.error} loading={dashboard.loading} />
       {selected.id === "overview" && dashboard.data && <Overview dashboard={dashboard.data} profile={profile} />}
       {selected.id === "accounts" && <Administration key="accounts" api={api} accounts changed={refresh} />}

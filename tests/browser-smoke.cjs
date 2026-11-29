@@ -14,6 +14,8 @@ async function smoke() {
       await page.route("**/*", route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
       await page.goto(base.href, { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { level: 1, name: /academic\s*intelligence/i }).waitFor();
+      assert(await page.getByRole("contentinfo").getByText("Samarth Ghag").isVisible());
+      assert.equal(await page.getByRole("link", { name: "Open staff workspace" }).getAttribute("href"), "/sign-in");
       await page.keyboard.press("Tab");
       assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Skip to content");
       await page.getByText("Head of department", { exact: true }).click();
