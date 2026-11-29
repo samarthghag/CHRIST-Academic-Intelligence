@@ -5,7 +5,7 @@
   font-display: swap;
 }
 .portal { --ink: #0b1f3a; --amber: #d98600; --display: "Cormorant Garamond", Georgia, serif; color: var(--ink); background: #fbfaf6; }
-.portal :is(.mast,.entry,.role-guide,.access-help,.portal-footer) { padding-inline: max(6vw, calc((100vw - 1240px) / 2)); }
+.portal :is(.mast,.entry,.system-guide,.access-help,.portal-footer) { padding-inline: max(6vw, calc((100vw - 1240px) / 2)); }
 .mast,.mast nav,.guide-heading,.portal-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .mast { min-height: 74px; background: white; border-top: 4px solid var(--amber); }
 .wordmark { font: 700 2rem/1 var(--display); }
@@ -20,39 +20,41 @@
 .entry-copy > p:not(.entry-kicker) { max-width: 42ch; margin: 24px 0; font-size: 1.04rem; line-height: 1.6; color: #dbe5f1; }
 .entry-action { display: inline-flex; align-items:center; gap:34px; padding:14px 19px; background:#efbd74; color:var(--ink); font-weight:700; }
 .entry-action:hover { background:#ffd69a; }
-.folio-art { display:grid; place-items:center; align-self:stretch; background-image:radial-gradient(#889ab45c .8px,transparent 1px); background-size:17px 17px; }
-.folio { width:min(22vw,300px); aspect-ratio:1.23; position:relative; transform:rotate(-14deg) skewY(-7deg); }
-.folio i { position:absolute; inset:0; border:1px solid #7595b4; border-radius:2px 15% 2px 2px; background:#102c4c; box-shadow:-4px 5px 0 #091a30; }
-.folio i:nth-child(2) { transform:translate(4%,-5%); }
-.folio i:nth-child(3) { transform:translate(8%,-10%); }
-.folio i:nth-child(4) { transform:translate(12%,-15%); }
-.folio i:last-child { transform:translate(16%,-20%); border-color:#ddae68; background:repeating-radial-gradient(ellipse at 95% 112%,transparent 0 15px,#ddae688a 16px,transparent 17px 23px),linear-gradient(115deg,#143a63,#0b203a); }
-.role-guide,.access-help { padding-block:clamp(32px,4vw,64px); }
-.portal h2 { font:600 clamp(2.3rem,3.5vw,3.6rem)/1 var(--display); letter-spacing:-.035em; margin:0; }
-.role-guide fieldset { border:0; padding:0; margin:0; min-width:0; }
-.role-guide legend { font-size:.75rem; color:#48586a; margin-bottom:5px; }
-.role-options { display:flex; flex-wrap:wrap; gap:3px; }
-.role-options label { position:relative; cursor:pointer; }
-.role-options input { position:absolute; width:1px; height:1px; opacity:0; }
-.role-options span { display:block; border:1px solid #c2cbd4; padding:8px 12px; font-size:.86rem; }
-.role-options input:checked + span { background:var(--ink); color:white; border-color:var(--ink); }
-.role-options input:focus-visible + span { outline:3px solid #b46d00; outline-offset:2px; }
-.role-guide ul { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; gap:28px; padding:0; margin:28px 0 0; }
-.role-guide li { border-top:2px solid #bb8336; padding:16px 0 0; }
-.role-guide h3 { font:600 1.7rem/1.2 var(--display); margin:0 0 6px; }
-.role-guide li p,.access-help p { line-height:1.6; color:#48586a; margin:0; max-width:48ch; }
+
+.nav-signin { border-bottom:2px solid var(--amber); }
+.record-flow { justify-self:end; width:min(100%,400px); border-top:2px solid #ddae68; padding:22px 26px; background:linear-gradient(120deg,#193653,#112945); }
+.record-flow h2 { margin:0 0 18px; font:500 2rem/1.1 var(--display); }
+.record-flow ol { list-style:none; margin:0; padding:0; }
+.record-flow li { position:relative; padding:0 0 17px 24px; border-left:1px solid #74889c; }
+.record-flow li:last-child { border-color:transparent; padding-bottom:0; }
+.record-flow li::before { content:""; position:absolute; left:-4px; top:0; width:7px; height:7px; border-radius:50%; background:#efbd74; }
+.record-flow strong,.record-flow span { display:block; }
+.record-flow span { color:#cbd9e7; font-size:.85rem; margin-top:3px; }
+.system-guide,.access-help { padding-block:clamp(40px,5vw,76px); }
+.system-guide h2,.access-help h2 { font:600 clamp(2.4rem,4vw,3.8rem)/1 var(--display); letter-spacing:-.04em; margin:0; }
+.feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:32px; }
+.feature-grid article { padding:16px 0 0; border-top:2px solid #b8843f; }
+.feature-grid h3 { font:600 1.75rem/1.1 var(--display); margin:0 0 10px; }
+.feature-grid p,.access-help p { margin:0; line-height:1.65; color:#46576a; }
 .access-help { display:grid; grid-template-columns:1fr 1.5fr; gap:24px; background:#edf2f7; }
+.access-help .section-label,.credit span { font-size:.73rem; text-transform:uppercase; letter-spacing:.14em; margin-bottom:10px; }
 .access-help details { border-bottom:1px solid #bcc9d5; }
-.access-help summary { padding:14px 0; cursor:pointer; font-weight:600; }
-.access-help p { margin-bottom:14px; }
-.portal-footer { background:var(--ink); color:#e0e8ef; padding-block:22px; font-size:.83rem; }
-.portal-footer strong { color:#efbd74; }
-@media(max-width:720px) {
-  .guide-heading,.portal-footer { align-items:flex-start; flex-direction:column; gap:12px; }
-  .role-guide ul,.access-help { grid-template-columns:1fr; }
-  .mast nav { gap:10px; font-size:.8rem; }
-  .wordmark span { display:block; border:0; padding:0; margin:2px 0; font-size:.72rem; }
-  .entry { grid-template-columns:1fr; }
-  .folio-art { position:absolute; right:-7%; top:2%; width:36%; height:58%; opacity:.45; z-index:-1; }
-  .folio { width:70%; }
+.access-help summary { padding:16px 0; cursor:pointer; font-weight:600; }
+.access-help details p { margin-bottom:16px; }
+.portal-footer { background:var(--ink); color:#e0e8ef; padding-block:36px; }
+.portal-footer > div { display:grid; gap:8px; }
+.portal-footer a { text-decoration:underline; width:fit-content; font-size:.85rem; }
+.footer-product,.credit strong { font:600 1.7rem/1 var(--display); }
+.credit span { color:#efbd74; margin:0; }
+@media(max-width:760px) {
+  .entry,.access-help { grid-template-columns:1fr; gap:28px; }
+  .record-flow { width:100%; }
+  .feature-grid { grid-template-columns:repeat(2,1fr); gap:22px; }
+  .mast { flex-wrap:wrap; gap:8px; padding-block:12px; }
+  .mast nav { gap:14px; font-size:.85rem; }
+}
+@media(max-width:520px) {
+  .feature-grid { grid-template-columns:1fr; }
+  .portal-footer { align-items:flex-start; flex-direction:column; }
+  .record-flow { padding:18px; }
 }

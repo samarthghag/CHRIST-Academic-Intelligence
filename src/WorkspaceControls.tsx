@@ -65,16 +65,31 @@ export function RecordForm({ fields, selected, submit, busy, submitLabel = "Save
 
 const f = (key: string, label: string, type?: string): Field => ({ key, label, type });
 const name = f("name", "Name");
-const department = f("department_id", "Department ID", "number");
+async function pilotDepartment(api: Api) {
+  let after: number | null = null;
+  let departmentId: number | undefined;
+  do {
+    const response: Response = await api("/academic/departments" + (after ? `?after=${after}` : ""));
+    const page: Items<Item> = await response.json();
+    for (const item of page.items) {
+      if (!item.active) continue;
+      if (departmentId !== undefined) throw new Error("Multiple active departments are configured. Ask the pilot administrator to confirm the department.");
+      departmentId = item.id;
+    }
+    after = page.next_after ?? null;
+  } while (after);
+  if (departmentId === undefined) throw new Error("Set up the pilot department in Academic records before saving this record.");
+  return departmentId;
+}
 const active = f("active", "Active", "checkbox");
 const entities: Record<string, { label: string; create: Field[]; edit: Field[] }> = {
-  departments: { label: "Departments", create: [name], edit: [name, active] },
-  programmes: { label: "Programmes", create: [department, name], edit: [name, active] },
+  departments: { label: "Departments", create: [name], edit: [] },
+  programmes: { label: "Programmes", create: [name], edit: [name, active] },
   academic_years: { label: "Academic years", create: [name, f("starts_on", "Starts on", "date"), f("ends_on", "Ends on", "date")], edit: [name] },
   semesters: { label: "Semesters", create: [f("programme_id", "Programme ID", "number"), name], edit: [name] },
   sections: { label: "Sections", create: [f("semester_id", "Semester ID", "number"), name], edit: [name] },
-  subjects: { label: "Subjects", create: [department, f("code", "Subject code"), name], edit: [f("code", "Subject code"), name, active] },
-  students: { label: "Students", create: [department, f("register_number", "Register number"), name], edit: [name, active] },
+  subjects: { label: "Subjects", create: [f("code", "Subject code"), name], edit: [f("code", "Subject code"), name, active] },
+  students: { label: "Students", create: [f("register_number", "Register number"), name], edit: [name, active] },
   course_offerings: { label: "Course offerings", create: [f("subject_id", "Subject ID", "number"), f("section_id", "Section ID", "number"), f("academic_year_id", "Academic year ID", "number")], edit: [] },
   assessments: { label: "Assessments", create: [f("offering_id", "Offering ID", "number"), name, f("maximum", "Maximum marks")], edit: [name] },
 };
@@ -89,13 +104,12 @@ export function Administration({ api, accounts, readOnly, changed }: { api: Api;
   const action = useAction();
   const path = accounts ? "/users" : `/academic/${entity}`;
   const roleField = { key: "role", label: "Role", choices: ["faculty", "hod", "admin"] };
-  const accountDepartment = { ...department, optional: true };
-  const fields = accounts ? (selected ? [{ ...name, optional: true }, roleField, accountDepartment, active] : [name, f("email", "Email", "email"), roleField, accountDepartment])
+  const fields = accounts ? (selected ? [{ ...name, optional: true }, roleField, active] : [name, f("email", "Email", "email"), roleField])
     : entities[entity][selected ? "edit" : "create"];
   const listing = useResource<Items<Item> & { invitations_enabled?: boolean }>(api, `${path}?search=${encodeURIComponent(search)}${role ? `&role=${role}` : ""}${after ? `&after=${after}` : ""}`, revision);
   const columns = accounts ? ["name", "email", "role", "department_id", "active", "linked_at", "invited_at"] : [...new Set([...entities[entity].create, ...entities[entity].edit].map(field => field.key))];
   return <section className="offerings"><h2>{accounts ? "User access" : "Academic records"}</h2>
-    {accounts && <p>Approve the verified primary email the user will sign in with. Faculty and HOD roles require a department.</p>}
+    {accounts && <p>Approve the verified primary email the user will sign in with. Faculty and department heads are assigned to the pilot department.</p>}
     <div className="control-grid">
       {!accounts && <label>Records<select value={entity} onChange={event => { setEntity(event.target.value); setSelected(undefined); setAfter(null); setSearch(""); }}>
         {Object.entries(entities).filter(([key]) => !readOnly || key !== "students").map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
@@ -119,11 +133,16 @@ export function Administration({ api, accounts, readOnly, changed }: { api: Api;
         </div> : "—"] : [])])} />}
     <div className="control-actions">{after && <button onClick={() => setAfter(null)}>First page</button>}
       {listing.data?.next_after && <button onClick={() => setAfter(listing.data!.next_after!)}>Next page</button>}</div>
-    {!readOnly && <><h3>{selected ? `Edit record ${selected.id}` : accounts ? "Approve account" : "Add record"}</h3>
+    {!readOnly && (accounts || entity !== "departments" || (listing.data?.items.length === 0 && !search && !after)) && <><h3>{selected ? `Edit record ${selected.id}` : accounts ? "Approve account" : "Add record"}</h3>
     {selected && <button type="button" onClick={() => setSelected(undefined)}>Cancel edit</button>}
     <RecordForm key={`${entity}-${selected?.id ?? "new"}-${revision}`} fields={fields} selected={selected} busy={action.busy} submit={value => {
       if (selected && !window.confirm("Save these changes?")) return;
       void action.run(async () => {
+        if (accounts && value.role !== "admin") {
+          value.department_id = selected?.department_id ?? await pilotDepartment(api);
+        } else if (!accounts && !selected && ["programmes", "subjects", "students"].includes(entity)) {
+          value.department_id = await pilotDepartment(api);
+        }
         await api(selected ? `${path}/${selected.id}` : path, sendJson(selected ? "PATCH" : "POST", value));
         setSelected(undefined);
         setRevision(revision + 1);

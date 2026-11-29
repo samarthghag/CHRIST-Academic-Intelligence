@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { AssessmentWorkspace, Summary } from "../src/AssessmentWorkspace";
 import Studio, { MovementScatter } from "../src/Studio";
+import { Administration } from "../src/WorkspaceControls";
 import { Api } from "../src/api";
 import "../src/styles.css";
 import "../src/workspace.css";
@@ -19,6 +20,13 @@ const summary: Summary = {
 };
 
 const api: Api = async (path, init) => {
+  if (path.startsWith("/users?")) return Response.json({ items: [] });
+  if (path === "/academic/departments") return Response.json({ items: [{ id: 29, active: true }] });
+  if (path === "/users" && init?.method === "POST") {
+    const body = JSON.parse(String(init.body));
+    if (body.role !== "faculty" || body.department_id !== 29) throw new Error("Incorrect pilot assignment");
+    return Response.json({ id: 2 });
+  }
   if (path === "/ai/threads" && init?.method === "POST") return Response.json({ id: 9 });
   if (path === "/ai/threads") return Response.json({ items: [] });
   if (path === "/ai/threads/9") return Response.json({ id: 9, title: "Synthetic AI thread", offering_id: 1, items: [] });
@@ -49,6 +57,7 @@ const api: Api = async (path, init) => {
 createRoot(document.getElementById("chart-test")!).render(<main className="workspace-body">
   <AssessmentWorkspace api={api} offerings={[{ id: 1, code: "SYN", subject: "Synthetic course", programme: "Synthetic programme",
     semester: "Synthetic term", section: "A", academic_year: "Synthetic year" }]} role="admin" />
+  <section aria-label="Pilot approval test"><Administration accounts api={api} changed={() => {}} /></section>
   <MovementScatter items={[{ first: "38", second: "42" }, { first: "64", second: "51" }, { first: "80", second: "92" }]} />
   <Studio api={api} offerings={[{ id: 1, code: "SYN", subject: "Synthetic course", programme: "Synthetic programme",
     semester: "Synthetic term", section: "A", academic_year: "Synthetic year" }]} />
